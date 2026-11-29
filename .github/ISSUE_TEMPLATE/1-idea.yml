@@ -1,0 +1,30 @@
+name: Propose an improvement
+description: A new feature, a better animation, a translation. Comment on an existing issue instead if it is already listed.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: ["Shifts and expenses", "Charts and reports", "Reminders and notifications", "Android app", "Import and export", "Translation", "Other"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: What you want to add or change, and who it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How you would do it
+      description: Files you expect to touch, and anything you are unsure about.
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the open issues and the roadmap, and this is not already there.
+          required: true

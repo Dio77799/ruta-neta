@@ -1,0 +1,22 @@
+name: Report a bug
+description: Something does not work or looks wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser, installed web app or Android APK, and the phone model
+    validations:
+      required: true
