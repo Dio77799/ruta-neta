@@ -2,3 +2,8 @@
 Thumbs.db
 node_modules/
 pruebas/capturas/
+.firma/
+movil/node_modules/
+movil/www/
+movil/android/
+movil/assets/

@@ -164,7 +164,8 @@
     if (S.soloMemoria) ui.toast('Este navegador no permite guardar datos: lo que anotes se perderá al cerrar.', { tipo: 'error', ms: 9000 });
     RN.notify.iniciar();
     setInterval(insignias, 30000);
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    const nativa = root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform();
+    if (!nativa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('sw.js').catch(() => { /* sin modo sin conexión */ });
       navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'navegar') location.hash = e.data.ruta; });
     }

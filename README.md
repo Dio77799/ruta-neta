@@ -11,6 +11,9 @@ The app is in Spanish. [Español abajo](#español)
 
 ## Install it on your phone
 
+- **Android app (APK):** download https://github.com/Dio77799/ruta-neta/releases/latest/download/RutaNeta.apk on
+  the phone and open it. The first time, Android asks you to allow installs from that app (Chrome, WhatsApp or Files).
+  The APK is built by the `Android APK` workflow with Capacitor (`movil/`); data stays on the phone, like the web app.
 - **Android (Chrome):** open the link, then menu, then **Install app**.
 - **iPhone (Safari):** open the link, then **Share**, then **Add to Home Screen**.
 

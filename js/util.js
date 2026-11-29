@@ -249,8 +249,33 @@
     };
     return '﻿' + filas.map(f => f.map(cel).join(',')).join('\r\n');
   }
+  // En la app de Android no hay descargas: se guarda el archivo y se abre el menú de compartir
+  // (Drive, WhatsApp, correo, Archivos). Si eso falla, queda en Documentos.
+  function pluginsNativos() {
+    const C = root.Capacitor;
+    return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share ? C.Plugins : null;
+  }
+  function aBase64(blob) {
+    return new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => mal(r.error); r.readAsDataURL(blob); });
+  }
+  async function descargarNativo(P, blob, nombre) {
+    const data = await aBase64(blob);
+    try {
+      const f = await P.Filesystem.writeFile({ path: nombre, data, directory: 'CACHE' });
+      await P.Share.share({ title: nombre, files: [f.uri] });
+    } catch (e) {
+      if (e && /cancel/i.test(String(e.message || e))) return;
+      await P.Filesystem.writeFile({ path: 'RutaNeta/' + nombre, data, directory: 'DOCUMENTS', recursive: true });
+      if (RN.ui && RN.ui.toast) RN.ui.toast('Guardado en Documentos/RutaNeta: ' + nombre);
+    }
+  }
   function descargar(contenido, nombre, tipo) {
     const blob = contenido instanceof Blob ? contenido : new Blob([contenido], { type: tipo || 'application/octet-stream' });
+    const P = pluginsNativos();
+    if (P) {
+      descargarNativo(P, blob, nombre).catch(() => { if (RN.ui && RN.ui.toast) RN.ui.toast('No se pudo guardar el archivo.', { tipo: 'error' }); });
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = nombre; a.rel = 'noopener';

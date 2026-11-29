@@ -8,15 +8,32 @@
   const U = RN.util, C = RN.calc, S = RN.store;
   let timer = null;
 
-  function soporte() { return typeof Notification !== 'undefined'; }
-  function estado() { return soporte() ? Notification.permission : 'no-soportado'; }
+  // En la app de Android (Capacitor) se usan las notificaciones nativas.
+  const LN = root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform() && root.Capacitor.Plugins ? root.Capacitor.Plugins.LocalNotifications : null;
+  let permNativo = 'default';
+  const traducir = p => p === 'granted' ? 'granted' : p === 'denied' ? 'denied' : 'default';
+  if (LN) {
+    LN.checkPermissions().then(r => { permNativo = traducir(r.display); }).catch(() => {});
+    LN.addListener('localNotificationActionPerformed', e => {
+      const ruta = e && e.notification && e.notification.extra && e.notification.extra.ruta;
+      if (ruta) location.hash = ruta;
+    });
+  }
+  let idNativo = Date.now() % 100000;
+
+  function soporte() { return !!LN || typeof Notification !== 'undefined'; }
+  function estado() { if (LN) return permNativo; return soporte() ? Notification.permission : 'no-soportado'; }
   async function pedirPermiso() {
     if (!soporte()) return 'no-soportado';
+    if (LN) { try { permNativo = traducir((await LN.requestPermissions()).display); } catch (e) { /* queda como estaba */ } return permNativo; }
     try { return await Notification.requestPermission(); } catch (e) { return Notification.permission; }
   }
   async function sistema(titulo, cuerpo, ruta, clave) {
     const A = S.get().ajustes;
     if (!A.notif.activas || estado() !== 'granted') return false;
+    if (LN) {
+      try { await LN.schedule({ notifications: [{ id: ++idNativo, title: titulo, body: cuerpo, extra: { ruta: ruta || '#/inicio' } }] }); return true; } catch (e) { return false; }
+    }
     const opts = { body: cuerpo, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: clave || undefined, data: { ruta: ruta || '#/inicio' } };
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.controller) {
