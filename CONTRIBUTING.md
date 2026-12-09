@@ -12,10 +12,12 @@ Thanks for helping. A few rules keep the app small and easy to review:
 
 ## How to take an issue
 
-1. Pick one from the pinned **Roadmap** issue or the `good first issue` label.
-2. Comment that you want it. We assign it to you so two people don't do the same work.
-3. If you go quiet for two weeks, the issue opens up again.
-4. For a new idea, open a proposal with the template first.
+First time contributing? You are welcome here. Small steps are fine, and we will help you get to the finish.
+
+1. An issue labeled `good first issue` or `help wanted` is open to anyone. Comment that you are taking it and start,
+   no need to wait for approval.
+2. If you go quiet for two weeks, someone else can pick it up.
+3. A new idea starts with an issue, so we agree on the approach before you write code.
 
 ## Ideas to start with
 
